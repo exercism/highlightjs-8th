@@ -1,0 +1,14 @@
+: square \ n -- n
+  dup n:* ;
+
+: n:>roman ( 1 n:+ ) w:exec ;
+
+10 constant max-size
+0 var, counter
+var total
+' square a:map
+needs exercism/test
+ns: shapes
+with: n
+  2 3 + .
+;with

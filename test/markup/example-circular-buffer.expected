@@ -1,0 +1,68 @@
+<span class="hljs-keyword">ns:</span> <span class="hljs-title class_">cb</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">count</span> <span class="hljs-comment">\ o -- n</span>
+  <span class="hljs-string">&quot;count&quot;</span> <span class="hljs-built_in">o:@</span> <span class="hljs-built_in">nip</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">capacity</span> <span class="hljs-comment">\ o -- n</span>
+  <span class="hljs-string">&quot;capacity&quot;</span> <span class="hljs-built_in">o:@</span> <span class="hljs-built_in">nip</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">items</span> <span class="hljs-comment">\ o -- a</span>
+  <span class="hljs-string">&quot;items&quot;</span> <span class="hljs-built_in">o:@</span> <span class="hljs-built_in">nip</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">head</span> <span class="hljs-comment">\ o -- n</span>
+  <span class="hljs-string">&quot;head&quot;</span> <span class="hljs-built_in">o:@</span> <span class="hljs-built_in">nip</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">tail</span> <span class="hljs-comment">\ o -- n</span>
+  <span class="hljs-string">&quot;tail&quot;</span> <span class="hljs-built_in">o:@</span> <span class="hljs-built_in">nip</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">read</span> <span class="hljs-comment">\ o -- o x</span>
+  <span class="hljs-built_in">&gt;r</span>
+  <span class="hljs-built_in">r@</span> count <span class="hljs-number">0</span> <span class="hljs-built_in">n:=</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">r&gt;</span> <span class="hljs-string">&quot;circular buffer empty&quot;</span> <span class="hljs-keyword">throw</span> <span class="hljs-keyword">;then</span>
+  <span class="hljs-built_in">r@</span> items <span class="hljs-built_in">r@</span> tail <span class="hljs-built_in">a:_@</span>
+  <span class="hljs-built_in">r@</span> tail <span class="hljs-built_in">n:1+</span> <span class="hljs-built_in">r@</span> capacity <span class="hljs-built_in">n:/mod</span> <span class="hljs-built_in">drop</span> <span class="hljs-built_in">r@</span> <span class="hljs-string">&quot;tail&quot;</span> <span class="hljs-built_in">rot</span> <span class="hljs-built_in">o:!</span> <span class="hljs-built_in">drop</span>
+  <span class="hljs-built_in">r@</span> count <span class="hljs-built_in">n:1-</span> <span class="hljs-built_in">r@</span> <span class="hljs-string">&quot;count&quot;</span> <span class="hljs-built_in">rot</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-built_in">swap</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">overwrite</span> <span class="hljs-comment">\ o x -- o</span>
+  <span class="hljs-built_in">swap</span> <span class="hljs-built_in">&gt;r</span>
+  <span class="hljs-built_in">r@</span> items <span class="hljs-built_in">r@</span> head <span class="hljs-built_in">rot</span> <span class="hljs-built_in">a:!</span> <span class="hljs-built_in">r@</span> <span class="hljs-string">&quot;items&quot;</span> <span class="hljs-built_in">rot</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-built_in">r@</span> head <span class="hljs-built_in">n:1+</span> <span class="hljs-built_in">r@</span> capacity <span class="hljs-built_in">n:/mod</span> <span class="hljs-built_in">drop</span> <span class="hljs-string">&quot;head&quot;</span> <span class="hljs-built_in">swap</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-built_in">r@</span> count <span class="hljs-built_in">r@</span> capacity <span class="hljs-built_in">n:=</span>
+  <span class="hljs-keyword">if</span>
+    <span class="hljs-built_in">r@</span> head <span class="hljs-string">&quot;tail&quot;</span> <span class="hljs-built_in">swap</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-keyword">else</span>
+    <span class="hljs-built_in">r@</span> count <span class="hljs-built_in">n:1+</span> <span class="hljs-string">&quot;count&quot;</span> <span class="hljs-built_in">swap</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-keyword">then</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">write</span> <span class="hljs-comment">\ o x -- o</span>
+  <span class="hljs-built_in">swap</span> <span class="hljs-built_in">&gt;r</span>
+  <span class="hljs-built_in">r@</span> capacity <span class="hljs-built_in">r@</span> count <span class="hljs-built_in">n:=</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">drop</span> <span class="hljs-built_in">r&gt;</span> <span class="hljs-string">&quot;circular buffer full&quot;</span> <span class="hljs-keyword">throw</span> <span class="hljs-keyword">;then</span>
+  <span class="hljs-built_in">r&gt;</span> <span class="hljs-built_in">swap</span> cb:overwrite
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">clear</span> <span class="hljs-comment">\ o  </span>
+  <span class="hljs-string">&quot;head&quot;</span>  <span class="hljs-number">0</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-string">&quot;tail&quot;</span>  <span class="hljs-number">0</span> <span class="hljs-built_in">o:!</span>
+  <span class="hljs-string">&quot;count&quot;</span> <span class="hljs-number">0</span> <span class="hljs-built_in">o:!</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">new</span> <span class="hljs-comment">\ n -- o</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">class</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;circular-buffer&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">methods</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> 
+      <span class="hljs-attr">read</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">&#x27;</span> <span class="hljs-title function_">read</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">write</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">&#x27;</span> <span class="hljs-title function_">write</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">overwrite</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">&#x27;</span> <span class="hljs-title function_">overwrite</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span> <span class="hljs-built_in">o:new</span> <span class="hljs-built_in">swap</span> 
+  <span class="hljs-built_in">2dup</span> <span class="hljs-string">&quot;capacity&quot;</span> <span class="hljs-built_in">swap</span> <span class="hljs-built_in">o:!</span> <span class="hljs-built_in">drop</span>
+  <span class="hljs-built_in">n:1-</span> <span class="hljs-keyword">&#x27;</span> <span class="hljs-title function_">noop</span> <span class="hljs-number">0</span> <span class="hljs-built_in">rot</span> <span class="hljs-built_in">a:generate</span> <span class="hljs-string">&quot;items&quot;</span> <span class="hljs-built_in">swap</span> <span class="hljs-built_in">o:!</span>
+  cb:clear
+<span class="hljs-keyword">;</span>

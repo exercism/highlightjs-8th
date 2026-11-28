@@ -1,0 +1,5 @@
+"Hello, World!"
+"Tab\tand \"quotes\" and \\ and \x41 \u201c"
+"A string
+over two lines"
+/[a-z]+/ /\d+\/\d+/ "/not a regex/"

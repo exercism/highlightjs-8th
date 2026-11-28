@@ -1,0 +1,14 @@
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">square</span> <span class="hljs-comment">\ n -- n</span>
+  <span class="hljs-built_in">dup</span> <span class="hljs-built_in">n:*</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">n:&gt;roman</span> <span class="hljs-punctuation">(</span> <span class="hljs-number">1</span> <span class="hljs-built_in">n:+</span> <span class="hljs-punctuation">)</span> <span class="hljs-built_in">w:exec</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-number">10</span> <span class="hljs-keyword">constant</span> <span class="hljs-variable">max-size</span>
+<span class="hljs-number">0</span> <span class="hljs-keyword">var,</span> <span class="hljs-variable">counter</span>
+<span class="hljs-keyword">var</span> <span class="hljs-variable">total</span>
+<span class="hljs-keyword">&#x27;</span> <span class="hljs-title function_">square</span> <span class="hljs-built_in">a:map</span>
+<span class="hljs-keyword">needs</span> <span class="hljs-string">exercism/test</span>
+<span class="hljs-keyword">ns:</span> <span class="hljs-title class_">shapes</span>
+<span class="hljs-keyword">with:</span> <span class="hljs-title class_">n</span>
+  <span class="hljs-number">2</span> <span class="hljs-number">3</span> <span class="hljs-operator">+</span> <span class="hljs-built_in">.</span>
+<span class="hljs-keyword">;with</span>

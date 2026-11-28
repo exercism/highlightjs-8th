@@ -1,0 +1,12 @@
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">classify</span> <span class="hljs-comment">\ n -- s</span>
+  <span class="hljs-built_in">dup</span> <span class="hljs-number">0</span> <span class="hljs-built_in">n:&lt;</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">drop</span> <span class="hljs-string">&quot;negative&quot;</span> <span class="hljs-keyword">;then</span>
+  <span class="hljs-number">0</span> <span class="hljs-built_in">n:=</span> <span class="hljs-keyword">!if</span> <span class="hljs-string">&quot;positive&quot;</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;zero&quot;</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">countdown</span> <span class="hljs-comment">\ n --</span>
+  <span class="hljs-keyword">repeat</span>
+    <span class="hljs-built_in">dup</span> <span class="hljs-built_in">.</span> <span class="hljs-built_in">cr</span>
+    <span class="hljs-built_in">n:1-</span> <span class="hljs-built_in">dup</span> <span class="hljs-number">0</span> <span class="hljs-built_in">n:&gt;</span>
+  <span class="hljs-keyword">while</span> <span class="hljs-built_in">drop</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-punctuation">(</span> <span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-built_in">.</span> <span class="hljs-built_in">cr</span> <span class="hljs-punctuation">)</span> <span class="hljs-number">3</span> <span class="hljs-keyword">times</span>
+<span class="hljs-built_in">G:(</span> <span class="hljs-built_in">G:drop</span> <span class="hljs-built_in">G:)</span> <span class="hljs-literal">true</span> <span class="hljs-literal">false</span> <span class="hljs-literal">null</span>

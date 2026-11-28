@@ -1,0 +1,11 @@
+[1, 2.5, "three", true, null, [4, 5]]
+{ "key": "value", bare: 1+2i, nested: { list: [ /abc/ ] } }
+[
+  123,           \ a number followed by comment
+  B123,          \ a bint
+  ' myword ,     \ a ticked word
+  ( myword ) ,   \ an embedded anonymous word
+  ` 200 300 n:+ `,
+  X1234,
+  @x
+]

@@ -1,0 +1,9 @@
+\ Sum the squares of the numbers in an array
+: square \ n -- n
+  dup n:* ;
+
+: sum-of-squares \ a -- n
+  ' square a:map
+  0 ( n:+ ) a:reduce ;
+
+[1, 2, 3] sum-of-squares . cr

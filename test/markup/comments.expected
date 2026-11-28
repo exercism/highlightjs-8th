@@ -1,0 +1,10 @@
+<span class="hljs-comment">#! /usr/bin/env 8th</span>
+<span class="hljs-comment">\ A backslash comment</span>
+<span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-built_in">n:+</span> <span class="hljs-comment">\ a trailing comment with -- inside</span>
+<span class="hljs-comment">-- an SQL-style comment</span>
+<span class="hljs-comment">SED: n -- n</span>
+<span class="hljs-comment">TODO: tidy this up</span>
+<span class="hljs-comment">(* A block comment
+   <span class="hljs-comment">(* with a nested one *)</span>
+   spanning lines *)</span>
+<span class="hljs-string">&quot;not \ a comment&quot;</span> <span class="hljs-built_in">a:/</span> <span class="hljs-built_in">words/</span>

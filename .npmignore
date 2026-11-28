@@ -1,0 +1,9 @@
+/.github/
+/bin/
+/CODE_OF_CONDUCT.md
+/bun.lockb
+/bun.lock
+/index.html
+/test/
+/tsconfig.json
+/*.tgz

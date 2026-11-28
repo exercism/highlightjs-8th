@@ -1,0 +1,56 @@
+<span class="hljs-comment">(* from https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes#Algorithm_and_variants
+ *
+ *  algorithm Sieve of Eratosthenes is
+ *      input: an integer n &gt; 1.
+ *      output: all prime numbers from 2 through n.
+ *
+ *      let A be an array of Boolean values, indexed by integers 2 to n,
+ *      initially all set to true.
+ *
+ *      for i = 2, 3, 4, ..., not exceeding √n do
+ *          if A[i] is true
+ *              for j = i2, i2+i, i2+2i, i2+3i, ..., not exceeding n do
+ *                  set A[j] := false
+ *
+ *      return all i such that A[i] is true.
+ *)</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">make-flag-array</span> <span class="hljs-comment">\ -- a</span>
+    <span class="hljs-punctuation">(</span> <span class="hljs-built_in">drop</span> <span class="hljs-literal">true</span> <span class="hljs-punctuation">)</span> <span class="hljs-number">0</span> <span class="hljs-built_in">r@</span> <span class="hljs-built_in">a:generate</span>
+    <span class="hljs-number">0</span> <span class="hljs-literal">false</span> <span class="hljs-built_in">a:!</span>
+    <span class="hljs-number">1</span> <span class="hljs-literal">false</span> <span class="hljs-built_in">a:!</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">mark-multiples-of</span>   <span class="hljs-comment">\ a i -- a</span>
+    <span class="hljs-built_in">2dup</span> <span class="hljs-built_in">a:@</span> <span class="hljs-keyword">if</span>
+        <span class="hljs-built_in">drop</span>
+        <span class="hljs-built_in">dup</span> <span class="hljs-built_in">dup</span> <span class="hljs-built_in">n:*</span>       <span class="hljs-comment">\ a i idx (initial idx is i^2)</span>
+        <span class="hljs-keyword">repeat</span>
+            <span class="hljs-built_in">third</span> <span class="hljs-built_in">over</span>    <span class="hljs-comment">\ a i idx a idx</span>
+            <span class="hljs-literal">false</span> <span class="hljs-built_in">a:!</span>     <span class="hljs-comment">\ a i idx a</span>
+            <span class="hljs-built_in">drop</span> <span class="hljs-built_in">over</span> <span class="hljs-built_in">n:+</span>
+            <span class="hljs-built_in">dup</span> <span class="hljs-built_in">r@</span> <span class="hljs-built_in">n:&gt;</span>    <span class="hljs-comment">\ quit loop when idx &gt; n (from r-stack)</span>
+        <span class="hljs-keyword">until!</span>
+    <span class="hljs-keyword">then</span>
+    <span class="hljs-built_in">2drop</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-comment">\ from 2 to √n, mark multiples of primes as non-prime</span>
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">mark-multiples</span> <span class="hljs-comment">\ a -- a</span>
+    <span class="hljs-keyword">&#x27;</span> <span class="hljs-title function_">mark-multiples-of</span> <span class="hljs-number">2</span> <span class="hljs-built_in">r@</span> <span class="hljs-built_in">n:sqrt</span> <span class="hljs-keyword">loop</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">extract-primes</span> <span class="hljs-comment">\ a1 -- a2</span>
+    <span class="hljs-built_in">a:new</span> <span class="hljs-built_in">swap</span>
+    <span class="hljs-comment">\ a:each removes the array from the stack while it&#x27;s running</span>
+    <span class="hljs-punctuation">(</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">a:push</span> <span class="hljs-keyword">else</span> <span class="hljs-built_in">drop</span> <span class="hljs-keyword">then</span> <span class="hljs-punctuation">)</span> <span class="hljs-built_in">a:each</span>
+    <span class="hljs-built_in">drop</span>
+<span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">primes</span> <span class="hljs-comment">\ n -- a</span>
+    <span class="hljs-built_in">&gt;r</span>                  <span class="hljs-comment">\ store `n` on r-stack</span>
+    make-flag-array
+    mark-multiples
+    extract-primes
+    <span class="hljs-built_in">rdrop</span>               <span class="hljs-comment">\ clear `n` from r-stack</span>
+<span class="hljs-keyword">;</span>

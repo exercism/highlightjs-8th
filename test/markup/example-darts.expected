@@ -1,0 +1,14 @@
+<span class="hljs-comment">\ Courtesy @ron at https://8th-dev.com/forum/index.php/topic,2713.0.html</span>
+
+<span class="hljs-keyword">with:</span> <span class="hljs-title class_">n</span>
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">distance</span> <span class="hljs-comment">\ x y -- n</span>
+  sqr <span class="hljs-built_in">swap</span> sqr <span class="hljs-operator">+</span> sqrt <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">score</span> <span class="hljs-comment">\ n -- n</span>
+  <span class="hljs-built_in">dup</span> <span class="hljs-number">10</span> <span class="hljs-operator">&gt;</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">drop</span> <span class="hljs-number">0</span> <span class="hljs-keyword">;then</span>
+  <span class="hljs-built_in">dup</span> <span class="hljs-number">5</span>  <span class="hljs-operator">&gt;</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">drop</span> <span class="hljs-number">1</span> <span class="hljs-keyword">;then</span>
+  <span class="hljs-built_in">dup</span> <span class="hljs-number">1</span>  <span class="hljs-operator">&gt;</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">drop</span> <span class="hljs-number">5</span> <span class="hljs-keyword">;then</span>
+  <span class="hljs-built_in">drop</span> <span class="hljs-number">10</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">darts-score</span> <span class="hljs-comment">\ x y -- n</span>
+  distance score <span class="hljs-keyword">;</span>

@@ -1,0 +1,12 @@
+: classify \ n -- s
+  dup 0 n:< if drop "negative" ;then
+  0 n:= !if "positive" else "zero" then ;
+
+: countdown \ n --
+  repeat
+    dup . cr
+    n:1- dup 0 n:>
+  while drop ;
+
+( "hello" . cr ) 3 times
+G:( G:drop G:) true false null

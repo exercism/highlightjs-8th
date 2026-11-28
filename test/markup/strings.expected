@@ -1,0 +1,5 @@
+<span class="hljs-string">&quot;Hello, World!&quot;</span>
+<span class="hljs-string">&quot;Tab\tand \&quot;quotes\&quot; and \\ and \x41 \u201c&quot;</span>
+<span class="hljs-string">&quot;A string
+over two lines&quot;</span>
+<span class="hljs-regexp">/[a-z]+/</span> <span class="hljs-regexp">/\d+\/\d+/</span> <span class="hljs-string">&quot;/not a regex/&quot;</span>

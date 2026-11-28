@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8th playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+  </head>
+  <body>
+    <pre style="white-space: pre-wrap"><code class="language-8th">
+: square \ n -- n
+  dup n:* ;
+
+: n:&gt;roman ( 1 n:+ ) w:exec ;
+
+10 constant max-size
+0 var, counter
+var total
+' square a:map
+needs exercism/test
+ns: shapes
+with: n
+  2 3 + .
+;with
+[1, 2.5, "three", true, null, [4, 5]]
+{ "key": "value", bare: 1+2i, nested: { list: [ /abc/ ] } }
+[
+  123,           \ a number followed by comment
+  B123,          \ a bint
+  ' myword ,     \ a ticked word
+  ( myword ) ,   \ an embedded anonymous word
+  ` 200 300 n:+ `,
+  X1234,
+  @x
+]
+0 42 -17 +3 1_000_000 3.14 .5 1.5e3 -2E-4
+$ff -$1F 0xCAFE %1011 &amp;17 #99
+3+4i 1-2.5i 1k 2M 4G
+B12345678901234567890 F1.5
+'a 'Z '{ X1234
+2drop 3dup n:1+ 1+x
+</code></pre>
+    <script type="module">
+      import hljsDefine8th from "./src/8th.ts";
+      hljs.registerLanguage("8th", hljsDefine8th);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

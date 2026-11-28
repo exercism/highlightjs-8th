@@ -1,0 +1,10 @@
+#! /usr/bin/env 8th
+\ A backslash comment
+1 2 n:+ \ a trailing comment with -- inside
+-- an SQL-style comment
+SED: n -- n
+TODO: tidy this up
+(* A block comment
+   (* with a nested one *)
+   spanning lines *)
+"not \ a comment" a:/ words/
