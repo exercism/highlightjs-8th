@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-8th",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "8th language support for Highlight.js",
   "author": "Exercism",
   "license": "MIT",
